@@ -1,0 +1,32 @@
+/* Vansure site styles v1 (Dec 2026).
+   Loaded site-wide from the Webflow head, after vansure-master-v6.css, at a pinned commit.
+   Replaces five temporary Webflow site scripts: HeroNavyAll, LockHorizontal, navyblocks2,
+   taptargets and homeshorter. The "html body" prefix and !important are deliberate: these
+   rules must win over the master stylesheet and the styles inside page embeds. */
+
+/* 1. No sideways page movement on phones. */
+html,body{overflow-x:hidden!important;overflow-x:clip!important;max-width:100%;overscroll-behavior-x:none}
+
+/* 2. Navy heroes with a teal glow (60/30/10: navy leads, teal is the accent). */
+html body .vs-page-hero,html body .vs-faq-hero,html body .vs-contact-hero,html body .vs-home-hero{background:radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%),#20334C!important}
+html body .vs-page-hero-badge,html body .vs-faq-hero-badge,html body .vs-contact-hero-badge,html body .vs-home-hero-badge{background:rgba(255,255,255,.1)!important}
+html body .vs-page-hero-badge-dot,html body .vs-faq-hero-badge-dot,html body .vs-contact-hero-badge-dot,html body .vs-home-hero-badge-dot,html body .vs-page-hero .vs-hero-badge-dot{background:#00A59D!important}
+html body .vs-home-hero .vs-home-btn-primary,html body .vs-page-hero .vs-btn-primary-light{background:#00A59D!important;color:#fff!important}
+html body .vs-home-hero .vs-home-btn-primary:hover,html body .vs-page-hero .vs-btn-primary-light:hover{background:#fff!important;color:#20334C!important}
+
+/* Tools hub and Partners pages share the vp2 hero. Learn (.vlc-v2) and About (.vab-hero) keep their own heroes. */
+html body .vp2:not(.vlc-v2) .vp2-hero:not(.vab-hero){background:radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%),#20334C!important}
+html body .vp2:not(.vlc-v2) .vp2-hero:not(.vab-hero) .vp2-a{background:#007A74!important;color:#fff!important}
+html body .vp2:not(.vlc-v2) .vp2-hero:not(.vab-hero) .vp2-a:hover{background:#00A59D!important}
+
+/* 3. Navy calculator heroes and closing cards. The homepage "Why Vansure" band stays teal on purpose. */
+html body .vcx-hero,html body .vs-home-cta-card,html body .vp2 .vp2-close,html body .vs-cta-card{background:radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%),#20334C!important}
+
+@media (max-width:767px){
+/* 4. Larger invisible tap areas on phones (44px or more). */
+html body .vs-home-faq-question,html body a.vs-contact-info-value,html body .vtk-all{position:relative}
+html body .vs-home-faq-question::after,html body a.vs-contact-info-value::after,html body .vtk-all::after{content:"";position:absolute;left:0;right:0;top:-12px;bottom:-12px}
+
+/* 5. Shorter homepage on phones: client-portal content that repeats, hidden until the portal launches (planned January 2027). */
+html body #vx-showcase .vx-in>.vx-row:nth-child(7),html body #vx-showcase .vx-in>.vx-row:nth-child(6) .vx-stage,html body #why-vansure .vw-list>.vw-row:nth-child(3){display:none!important}
+}
