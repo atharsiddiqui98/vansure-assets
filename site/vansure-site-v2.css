@@ -12,16 +12,12 @@ html,body{overflow-x:hidden!important;overflow-x:clip!important;max-width:100%;o
 html body .vs-page-hero,html body .vs-faq-hero,html body .vs-contact-hero,html body .vs-home-hero{background:radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%),#20334C!important}
 html body .vs-page-hero-badge,html body .vs-faq-hero-badge,html body .vs-contact-hero-badge,html body .vs-home-hero-badge{background:rgba(255,255,255,.1)!important}
 html body .vs-page-hero-badge-dot,html body .vs-faq-hero-badge-dot,html body .vs-contact-hero-badge-dot,html body .vs-home-hero-badge-dot,html body .vs-page-hero .vs-hero-badge-dot{background:#00A59D!important}
-html body .vs-home-hero .vs-home-btn-primary,html body .vs-page-hero .vs-btn-primary-light{background:#007A74!important;color:#fff!important}
+html body .vs-home-hero .vs-home-btn-primary,html body .vs-page-hero .vs-btn-primary-light{background:#00A59D!important;color:#fff!important}
 html body .vs-home-hero .vs-home-btn-primary:hover,html body .vs-page-hero .vs-btn-primary-light:hover{background:#fff!important;color:#20334C!important}
 
 /* Tools hub and Partners pages share the vp2 hero. Learn (.vlc-v2) and About (.vab-hero) keep their own heroes. */
 html body .vp2:not(.vlc-v2) .vp2-hero:not(.vab-hero){background:radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%),#20334C!important}
-html body .vp2:not(.vlc-v2) .vp2-hero:not(.vab-hero) .vp2-a{background:#007A74!important;color:#fff!important}
-html body .vp2:not(.vlc-v2) .vp2-hero:not(.vab-hero) .vp2-a:hover{background:#00A59D!important}
-/* Other vp2 heroes with a white-on-teal button get the deeper teal. The About hero button is
-   navy text on brand teal, which already passes contrast, so it keeps the brand colour. */
-html body .vp2 .vp2-hero:not(.vab-hero) .vp2-a:not(:hover){background:#007A74!important}
+html body .vp2:not(.vlc-v2) .vp2-hero:not(.vab-hero) .vp2-a{background:#00A59D!important;color:#fff!important}
 
 /* 3. Navy calculator heroes and closing cards. The homepage "Why Vansure" band stays teal on purpose. */
 html body .vcx-hero,html body .vs-home-cta-card,html body .vp2 .vp2-close,html body .vs-cta-card{background:radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%),#20334C!important}
@@ -43,18 +39,15 @@ html body #vx-showcase .vx-in>.vx-row:nth-child(7),html body #vx-showcase .vx-in
 .vs-home-trust-strip,#vs-home-coverage+.vs-home-section,#vs-home-coverage+.vs-home-section+.vs-home-section{display:none!important}
 html:is([data-wf-page="69ad706a9f50f81c75e64782"],[data-wf-page="6a41d308c21b8c845c124cbb"],[data-wf-page="6a41d60b730595ff02b8942f"],[data-wf-page="69ad70826f735959b21ea678"],[data-wf-page="69ad708d675fc6f546087ef4"],[data-wf-page="69ad709b8845b64fde694433"],[data-wf-page="69ad70a68106e0212742666a"],[data-wf-page="69ad70bc7ccd12cbe0d47b0b"],[data-wf-page="69ad70c8a6694417fa2bca0a"]) .vtk{display:none!important}
 
-/* 7. Contrast (WCAG AA). Brand teal #00A59D is 3.06:1 on white, so small teal text and teal
-   buttons with white text use the deeper #007A74 (5.2:1), and supporting grey text uses #5E6A7D.
-   Bright teal stays for large text and for teal on navy.
+/* 7. Contrast (WCAG AA). Brand teal #00A59D is 3.06:1 on white, so small teal text uses the
+   deeper #007A74 (5.2:1) and supporting grey text uses #5E6A7D. Buttons keep the brand teal
+   #00A59D by the owner's choice (Dec 2026), as do large text and teal on navy.
    GENERATED: the selector lists below were produced by scanning every page in the sitemap at
    390, 820 and 1440px and keeping only selectors that match nothing else. Do not hand-edit;
    the "html body" prefix lets them win over page-level styles. New components are caught
-   by the safety net in site/vansure-site-v2.js (classes vct/vcb/vcg). */
+   by the safety net in site/vansure-site-v2.js (classes vct/vcg). */
 html body .vct:not(:hover){color:#007A74!important}
-html body .vcb:not(:hover){background-color:#007A74!important}
 html body .vcg{color:#5E6A7D!important}
-/* The page hero badge dot sits on navy, so it stays bright teal. */
-html body .vs-page-hero .vs-hero-badge-dot.vcb{background-color:#00A59D!important}
 /* Mega menu labels and arrows take their colour from an inline style. */
 html body .vs-mega-col-label[style*="#00A59D"]:not(:hover),.vs-mega-arrow[style*="#00A59D"]:not(:hover){color:#007A74!important}
 /* teal text on a light background */
@@ -104,24 +97,6 @@ html body .vx-q > em:not(:hover),
 html body .vx-say > b:not(:hover),
 html body .vx-tag:not(:hover),
 html body .w.vx .eye:not(:hover){color:#007A74!important}
-/* teal background with white text */
-html body .card.pa .btn.o:not(:hover),
-html body .card.pa.open .btn.o:not(:hover),
-html body .go:not(:hover),
-html body .vp2-a.vp2-t:not(:hover),
-html body .vs-btn.vs-nav-btn:not(:hover),
-html body .vs-contact-promise-check:not(:hover),
-html body .vs-form-submit:not(:hover),
-html body .vs-home-hero-badge-dot:not(:hover),
-html body .vs-home-step-number:not(:hover),
-html body .vs-lbar-c:not(:hover),
-html body .vs-mob-cta-btn:not(:hover),
-html body .vst-f > i > span:not(:hover),
-html body .vx-btn:not(:hover),
-html body .vx-go:not(:hover),
-html body .vx-go.vx-see:not(:hover),
-html body .vx-p5:not(:hover),
-html body .vx-sel:not(:hover){background-color:#007A74!important}
 /* supporting grey text on a light background */
 html body button.vs-mega-trigger,
 html body .bd .tag,

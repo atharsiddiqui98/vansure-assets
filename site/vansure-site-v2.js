@@ -2,7 +2,7 @@
    pinned commit. Works with site/vansure-site-v2.css.
    1. Contrast safety net: the stylesheet already sets the deeper teal and grey for every
       component found on the site. This catches anything new by adding the classes
-      vct / vcb / vcg, which the stylesheet colours the same way.
+      vct / vcg, which the stylesheet colours the same way.
    2. Product pages: adds the quote button under "How Vansure works" and turns the eligibility
       card into the first FAQ. The stylesheet hides the sections this replaces. */
 (function () {
@@ -50,7 +50,7 @@
   function contrast() {
     document.querySelectorAll('body *').forEach(function (e) {
       var c = getComputedStyle(e);
-      if (c.backgroundColor === TEAL && c.color === WHITE) { e.classList.add('vcb'); return; }
+      if (c.backgroundColor === TEAL && c.color === WHITE) return; /* buttons keep brand teal */
       if (!hasOwnText(e) || parseFloat(c.fontSize) >= 24) return;
       if (c.color === TEAL && backLum(e) > 0.6) e.classList.add('vct');
       else if (GREYS.indexOf(c.color) >= 0 && backLum(e) > 0.6) e.classList.add('vcg');
@@ -70,7 +70,7 @@
     var q = document.querySelector('.vs-home-hero .vs-home-btn-primary');
     var r = document.createElement('div');
     r.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:32px';
-    r.innerHTML = '<a class="vs-home-btn" style="background:#007A74;color:#fff">Start Your Quote</a>' +
+    r.innerHTML = '<a class="vs-home-btn" style="background:#00A59D;color:#fff">Start Your Quote</a>' +
       '<a href="/contact" style="color:#007A74;font-weight:600;font-size:15px;text-decoration:none">Talk to a broker &rarr;</a>';
     r.firstChild.href = q ? q.href : 'https://app.vansure.ca/quote';
     how.closest('.vs-home-container').appendChild(r);
