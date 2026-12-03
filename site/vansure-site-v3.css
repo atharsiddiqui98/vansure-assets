@@ -209,3 +209,11 @@ main.vlc,.vs-faq-main,.vs-qstart-pills-strip,.vs-qstart-browse{animation:vsaFade
    edge, behind the buttons. Windows flicker and the water shimmers; it holds still for visitors
    who ask for reduced motion. Art: img/site/vancouver-skyline-card-strip.svg. */
 html body .vs-cta-card.vs-cta-card,html body .vs-home-cta-card.vs-home-cta-card{background-image:url(../img/site/vancouver-skyline-card-strip.svg),radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%)!important;background-repeat:no-repeat!important;background-position:center bottom,0 0!important;background-size:100% 40%,auto!important}
+
+/* 10. Contact page hero: a faint animated skyline strip along the bottom with a paper plane
+   crossing it. It sits below the text and away from the form. Art:
+   img/site/contact-skyline-paper-plane.svg. */
+html body .vs-contact-hero.vs-contact-hero{background-image:url(../img/site/contact-skyline-paper-plane.svg),radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%)!important;background-repeat:no-repeat!important;background-position:center bottom,0 0!important;background-size:100% 38%,auto!important}
+
+/* 11. About page, Delta card on phones: a smaller label so more of the scene shows. */
+@media (max-width:640px){html body #vab .vab-bc b{margin:12px;padding:7px 12px;font-size:12px;gap:8px}}

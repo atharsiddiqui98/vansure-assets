@@ -1,7 +1,7 @@
 <!-- Vansure: faint animated skyline strip with a paper plane, for the Contact page hero (Design 1). Dec 2026. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 300" preserveAspectRatio="xMidYMax slice"><title>A paper plane over the Vancouver skyline</title><style>.pp{transform:translate(1180px,96px)}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 300" preserveAspectRatio="xMidYMax slice"><title>A paper plane over the Vancouver skyline</title><style>.pp{transform:translate(1180px,118px)}
 @media (prefers-reduced-motion:no-preference){.pp{animation:ppfly 16s cubic-bezier(.45,.05,.55,.95) 1s infinite both}.tilt{animation:pptilt 3.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}}
-@keyframes ppfly{0%{transform:translate(-80px,150px)}25%{transform:translate(520px,92px)}50%{transform:translate(1060px,128px)}75%{transform:translate(1560px,84px)}92%,100%{transform:translate(2120px,110px)}}
+@keyframes ppfly{0%{transform:translate(-80px,164px)}25%{transform:translate(520px,112px)}50%{transform:translate(1060px,142px)}75%{transform:translate(1560px,106px)}92%,100%{transform:translate(2120px,126px)}}
 @keyframes pptilt{from{transform:rotate(-7deg)}to{transform:rotate(6deg)}}
 .b{transform-box:fill-box;transform-origin:50% 100%}
 @media (prefers-reduced-motion:no-preference){
