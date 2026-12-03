@@ -128,9 +128,10 @@
     function walk(e) {
       var tag = e.tagName;
       if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK' || tag === 'TEMPLATE') return;
+      var c = getComputedStyle(e);
+      if (c.display === 'contents') { [].forEach.call(e.children, walk); return; } /* wrapper with no box */
       var r = e.getBoundingClientRect();
       if (r.height < 8 || r.width < 8) return;
-      var c = getComputedStyle(e);
       if (c.display === 'none' || c.visibility === 'hidden' || c.position === 'fixed' || c.position === 'sticky') return;
       if (r.height > MAX_BLOCK && e.children.length) { [].forEach.call(e.children, walk); return; }
       if (r.top + window.scrollY < vh) return; /* first screen: the stylesheet animates it */
