@@ -1,0 +1,206 @@
+/* Vansure site styles v3 (Dec 2026).
+   Loaded site-wide from the Webflow head, after vansure-master-v6.css, at a pinned commit.
+   Holds what used to be temporary Webflow site scripts: navy heroes and blocks, the sideways
+   lock, tap targets, the shorter phone homepage, the contrast colours and the product page
+   layout. Works with site/vansure-site-v3.js. The "html body" prefix and !important are deliberate: these
+   rules must win over the master stylesheet and the styles inside page embeds. */
+
+/* 1. No sideways page movement on phones. */
+html,body{overflow-x:hidden!important;overflow-x:clip!important;max-width:100%;overscroll-behavior-x:none}
+
+/* 2. Navy heroes with a teal glow (60/30/10: navy leads, teal is the accent). */
+html body .vs-page-hero,html body .vs-faq-hero,html body .vs-contact-hero,html body .vs-home-hero{background:radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%),#20334C!important}
+html body .vs-page-hero-badge,html body .vs-faq-hero-badge,html body .vs-contact-hero-badge,html body .vs-home-hero-badge{background:rgba(255,255,255,.1)!important}
+html body .vs-page-hero-badge-dot,html body .vs-faq-hero-badge-dot,html body .vs-contact-hero-badge-dot,html body .vs-home-hero-badge-dot,html body .vs-page-hero .vs-hero-badge-dot{background:#00A59D!important}
+html body .vs-home-hero .vs-home-btn-primary,html body .vs-page-hero .vs-btn-primary-light{background:#00A59D!important;color:#fff!important}
+html body .vs-home-hero .vs-home-btn-primary:hover,html body .vs-page-hero .vs-btn-primary-light:hover{background:#fff!important;color:#20334C!important}
+
+/* Tools hub and Partners pages share the vp2 hero. Learn (.vlc-v2) and About (.vab-hero) keep their own heroes. */
+html body .vp2:not(.vlc-v2) .vp2-hero:not(.vab-hero){background:radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%),#20334C!important}
+html body .vp2:not(.vlc-v2) .vp2-hero:not(.vab-hero) .vp2-a{background:#00A59D!important;color:#fff!important}
+
+/* 3. Navy calculator heroes and closing cards. The homepage "Why Vansure" band stays teal on purpose. */
+html body .vcx-hero,html body .vs-home-cta-card,html body .vp2 .vp2-close,html body .vs-cta-card{background:radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%),#20334C!important}
+
+@media (max-width:767px){
+/* 4. Larger invisible tap areas on phones (44px or more). */
+html body .vs-home-faq-question,html body a.vs-contact-info-value,html body .vtk-all{position:relative}
+html body .vs-home-faq-question::after,html body a.vs-contact-info-value::after,html body .vtk-all::after{content:"";position:absolute;left:0;right:0;top:-12px;bottom:-12px}
+
+/* 5. Shorter homepage on phones: client-portal content that repeats, hidden until the portal launches (planned January 2027). */
+html body #vx-showcase .vx-in>.vx-row:nth-child(7),html body #vx-showcase .vx-in>.vx-row:nth-child(6) .vx-stage,html body #why-vansure .vw-list>.vw-row:nth-child(3){display:none!important}
+}
+
+/* 6. Product pages: one shorter layout. The trust strip and the "Who it's for" and "Why Vansure"
+   sections are hidden; site/vansure-site-v3.js adds the quote button and the eligibility FAQ.
+   The tools strip (.vtk) is hidden on the nine product pages only, listed by Webflow page id:
+   life, term life, permanent life, critical illness, disability, mortgage protection, travel,
+   visitor to Canada, super visa. */
+.vs-home-trust-strip,#vs-home-coverage+.vs-home-section,#vs-home-coverage+.vs-home-section+.vs-home-section{display:none!important}
+html:is([data-wf-page="69ad706a9f50f81c75e64782"],[data-wf-page="6a41d308c21b8c845c124cbb"],[data-wf-page="6a41d60b730595ff02b8942f"],[data-wf-page="69ad70826f735959b21ea678"],[data-wf-page="69ad708d675fc6f546087ef4"],[data-wf-page="69ad709b8845b64fde694433"],[data-wf-page="69ad70a68106e0212742666a"],[data-wf-page="69ad70bc7ccd12cbe0d47b0b"],[data-wf-page="69ad70c8a6694417fa2bca0a"]) .vtk{display:none!important}
+
+/* 6b. White buttons turn brand teal with white text on hover (owner's choice, Dec 2026).
+   Covers every white call-to-action button: About, Partners and Tools closing cards, product
+   and homepage closing cards, the homepage hero, calculators, Claims, Learn guides and Community. */
+html body .vab-hero .vp2-btns .vp2-a:hover,
+html body .vp2-close .vp2-a:hover,
+html body .vs-home-cta-actions .vs-home-btn-primary:hover,
+html body .vs-cta-prefooter .vs-cta-actions .vs-btn-primary:hover,
+html body .hero-cta-row .btn-primary:hover,
+html body .vcx-start:hover,
+html body .vcx-ctas .vcx-p:hover,
+html body .vcx-end-a:hover,
+html body .vcl-end-a:hover,
+html body .card .btns .btn.o:hover,
+html body .evfoot .btns .btn.o:hover,
+html body .allres .btn.o:hover,
+html body .inv .btns .btn.p:hover,
+html body .calc .btn:hover,
+html body .soft .btns .btn.o:hover{background:#00A59D!important;color:#fff!important;border-color:#00A59D!important}
+
+/* 7. Contrast (WCAG AA). Brand teal #00A59D is 3.06:1 on white, so small teal text uses the
+   deeper #007A74 (5.2:1) and supporting grey text uses #5E6A7D. Buttons keep the brand teal
+   #00A59D by the owner's choice (Dec 2026), as do large text and teal on navy.
+   GENERATED: the selector lists below were produced by scanning every page in the sitemap at
+   390, 820 and 1440px and keeping only selectors that match nothing else. Do not hand-edit;
+   the "html body" prefix lets them win over page-level styles. New components are caught
+   by the safety net in site/vansure-site-v3.js (classes vct/vcg). */
+html body .vct:not(:hover){color:#007A74!important}
+html body .vcg{color:#5E6A7D!important}
+/* Mega menu labels and arrows take their colour from an inline style. */
+html body .vs-mega-col-label[style*="#00A59D"]:not(:hover),.vs-mega-arrow[style*="#00A59D"]:not(:hover){color:#007A74!important}
+/* teal text on a light background */
+html body .card.pa .tag:not(:hover),
+html body .card.pa.open .tag:not(:hover),
+html body .head .eye:not(:hover),
+html body .vp2-band.vp2-tint .vp2-w .vp2-eye:not(:hover),
+html body .vp2-band.vp2-tint .vp2-w.vp2-split .vp2-eye:not(:hover),
+html body .vp2-band:not(.vp2-navy):not(.vab-vee) .vp2-w .vp2-eye:not(:hover),
+html body .vp2-band:not(.vp2-navy):not(.vab-vee) .vp2-w.vp2-split .vp2-eye:not(:hover),
+html body .vp2-call .vp2-eye:not(:hover),
+html body .vp2-card.vp2-mini > i:not(:hover),
+html body .vp2-mt .vp2-eye:not(:hover),
+html body .vp2-w.vp2-fg .vp2-eye:not(:hover),
+html body .vp2-w.vp2-split.vp2-rev .vp2-eye:not(:hover),
+html body .vs-contact-form-eyebrow:not(:hover),
+html body .vs-embed-product-link:not(:hover),
+html body .vs-eyebrow:not(:hover),
+html body .vs-faq-atext > a:not(:hover),
+html body .vs-faq-group-label:not(:hover),
+html body .vs-faq-tab-count:not(:hover),
+html body .vs-form-check > span > a:not(:hover),
+html body .vs-home-card-link:not(:hover),
+html body .vs-home-cta-actions .vs-home-btn.vs-home-btn-primary:not(:hover),
+html body .vs-home-eligibility-list-mark:not(:hover),
+html body .vs-home-eyebrow:not(:hover),
+html body .vs-home-faq-eyebrow:not(:hover),
+html body .vs-home-faq-icon:not(:hover),
+html body .vs-home-hero-card-kicker:not(:hover),
+html body .vs-home-section-text > a:not(:hover),
+html body .vs-home-trust-icon:not(:hover),
+html body .vs-legal-contact > a:not(:hover),
+html body .vs-legal-section > p > a:not(:hover),
+html body .vs-legal-section > ul > li > a:not(:hover),
+html body .vs-mega-footer-text .w--current:not(:hover),
+html body .vs-mega-footer-text > a:not(:hover),
+html body .vs-mob-cat-label:not(:hover),
+html body .vs-mob-view-all:not(:hover),
+html body .vs-mob-view-all.w--current:not(:hover),
+html body .vs-products-embed-eyebrow:not(:hover),
+html body .vs-qstart-browse-group-label:not(:hover),
+html body .vs-qstart-pills-label:not(:hover),
+html body .vs-qstart-trust-item-icon:not(:hover),
+html body .vs-qstart-trust-phone:not(:hover),
+html body .vst-f > b:not(:hover),
+html body .vx-q > em:not(:hover),
+html body .vx-say > b:not(:hover),
+html body .vx-tag:not(:hover),
+html body .w.vx .eye:not(:hover){color:#007A74!important}
+/* supporting grey text on a light background */
+html body button.vs-mega-trigger,
+html body .bd .tag,
+html body .bd > p,
+html body .card.vlc-empty .sub,
+html body .head .sub,
+html body .meta,
+html body .vcl-count,
+html body .vcl-fine,
+html body .vcl-row > b,
+html body .vcl-sec-p,
+html body .vcl-sub,
+html body .vcl-sub-h,
+html body .vlc-count,
+html body .vp2-badge > div > span,
+html body .vp2-band.vp2-tint .vp2-w .vp2-sub,
+html body .vp2-band:not(.vp2-navy):not(.vab-vee) .vp2-w .vp2-sub,
+html body .vp2-band:not(.vp2-navy):not(.vab-vee) .vp2-w.vp2-split .vp2-sub,
+html body .vp2-call .vp2-sub,
+html body .vp2-card.vp2-mini > p,
+html body .vp2-done .vp2-sub,
+html body .vp2-f > label > span,
+html body .vp2-fine,
+html body .vp2-mt > details > p,
+html body .vp2-note,
+html body .vp2-num.vp2-mt > li > div > p,
+html body .vp2-row > div > p,
+html body .vp2-sm,
+html body .vp2-w.vp2-fg .vp2-sub,
+html body .vp2-w.vp2-split.vp2-rev .vp2-sub,
+html body .vpt-box,
+html body .vs-contact-info-label,
+html body .vs-faq-cat:not(.is-active),
+html body .vs-faq-tab:not(.is-active),
+html body .vs-form-label > span,
+html body .vs-form-note,
+html body .vs-home-coverage-card.vs-reveal > p,
+html body .vs-home-faq-answer > p,
+html body .vs-home-faq-text,
+html body .vs-home-hero-meta-label,
+html body .vs-home-note-box,
+html body .vs-home-section-text,
+html body .vs-home-step.vs-reveal > p,
+html body .vs-home-trust-item > div > span,
+html body .vs-home-why-card.vs-reveal > p,
+html body .vs-legal-updated,
+html body .vs-mega-footer-text,
+html body .vs-mega-item-desc,
+html body .vs-mob-cta-sub,
+html body .vs-mob-prod-desc,
+html body .vs-nav-link.w-inline-block:not(.w--current) .vs-nav-link,
+html body .vs-qstart-trust-item,
+html body .vs-section-text,
+html body .vs-trust-embed-line,
+html body .vst-f > p,
+html body .vst-f > small,
+html body .vtk-pro,
+html body .vtk-sub,
+html body .vtk-txt > small,
+html body .vx-back,
+html body .vx-ends > span,
+html body .vx-note,
+html body .vx-picks > span:not(.vx-p5),
+html body .vx-qn > small,
+html body .vx-qp,
+html body .vx-qs,
+html body .vx-rf,
+html body .vx-rm,
+html body .vx-sub,
+html body .w.vx .sub{color:#5E6A7D!important}
+
+/* 8. Motion on the pages that had none (Insurance hub, FAQs, Claims, Learn, guides, Community,
+   legal pages). The first screen fades in with CSS alone, so nothing is static on load and
+   nothing flashes. Blocks further down fade up as they scroll into view: site/vansure-site-v3.js
+   adds .vsa to a block while it waits and .vsa-in when it arrives, then removes both.
+   Pages with their own motion (homepage, product pages, About, Partners, Tools, calculators,
+   Contact) are left alone. Off for visitors who ask for reduced motion, and in print. */
+@media (prefers-reduced-motion:no-preference){
+@keyframes vsaFade{from{opacity:0}to{opacity:1}}
+@keyframes vsaRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+main.vlc,.vs-faq-main,.vs-qstart-pills-strip,.vs-qstart-browse{animation:vsaFade .6s cubic-bezier(.25,.46,.45,.94) backwards}
+.vs-faq-hero-inner,.vs-qstart-hero-inner,.vcl-wrap,.vs-legal-section{animation:vsaRise .6s cubic-bezier(.25,.46,.45,.94) backwards}
+.vsa{opacity:0!important;transition:opacity .6s cubic-bezier(.25,.46,.45,.94),transform .6s cubic-bezier(.25,.46,.45,.94)!important}
+.vsa.vsa-up{transform:translateY(18px)!important}
+.vsa.vsa-in{opacity:1!important}
+.vsa.vsa-up.vsa-in{transform:none!important}
+}
+@media print{.vsa{opacity:1!important;transform:none!important}}
