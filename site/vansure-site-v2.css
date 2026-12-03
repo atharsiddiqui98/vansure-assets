@@ -51,6 +51,8 @@ html:is([data-wf-page="69ad706a9f50f81c75e64782"],[data-wf-page="6a41d308c21b8c8
 html body .vct:not(:hover){color:#007A74!important}
 html body .vcb:not(:hover){background-color:#007A74!important}
 html body .vcg{color:#5E6A7D!important}
+/* The page hero badge dot sits on navy, so it stays bright teal. */
+html body .vs-page-hero .vs-hero-badge-dot.vcb{background-color:#00A59D!important}
 /* Mega menu labels and arrows take their colour from an inline style. */
 html body .vs-mega-col-label[style*="#00A59D"]:not(:hover),.vs-mega-arrow[style*="#00A59D"]:not(:hover){color:#007A74!important}
 /* teal text on a light background */
