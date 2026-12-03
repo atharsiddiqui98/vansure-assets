@@ -19,7 +19,9 @@ html body .vs-home-hero .vs-home-btn-primary:hover,html body .vs-page-hero .vs-b
 html body .vp2:not(.vlc-v2) .vp2-hero:not(.vab-hero){background:radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%),#20334C!important}
 html body .vp2:not(.vlc-v2) .vp2-hero:not(.vab-hero) .vp2-a{background:#007A74!important;color:#fff!important}
 html body .vp2:not(.vlc-v2) .vp2-hero:not(.vab-hero) .vp2-a:hover{background:#00A59D!important}
-html body .vp2 .vp2-hero .vp2-a:not(:hover){background:#007A74!important}
+/* Other vp2 heroes with a white-on-teal button get the deeper teal. The About hero button is
+   navy text on brand teal, which already passes contrast, so it keeps the brand colour. */
+html body .vp2 .vp2-hero:not(.vab-hero) .vp2-a:not(:hover){background:#007A74!important}
 
 /* 3. Navy calculator heroes and closing cards. The homepage "Why Vansure" band stays teal on purpose. */
 html body .vcx-hero,html body .vs-home-cta-card,html body .vp2 .vp2-close,html body .vs-cta-card{background:radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%),#20334C!important}
