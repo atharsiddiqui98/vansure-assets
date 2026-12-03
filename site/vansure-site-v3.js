@@ -133,7 +133,10 @@
       var r = e.getBoundingClientRect();
       if (r.height < 8 || r.width < 8) return;
       if (c.display === 'none' || c.visibility === 'hidden' || c.position === 'fixed' || c.position === 'sticky') return;
-      if (r.height > MAX_BLOCK && e.children.length) { [].forEach.call(e.children, walk); return; }
+      /* A card (rounded box with its own border, shadow or fill) arrives as one piece. */
+      var card = parseFloat(c.borderTopLeftRadius) > 0 && r.height <= Math.max(vh * 1.25, 900) &&
+        (c.boxShadow !== 'none' || parseFloat(c.borderTopWidth) > 0 || (c.backgroundColor !== 'rgba(0, 0, 0, 0)' && c.backgroundColor !== 'transparent'));
+      if (!card && r.height > MAX_BLOCK && e.children.length) { [].forEach.call(e.children, walk); return; }
       if (r.top + window.scrollY < vh) return; /* first screen: the stylesheet animates it */
       blocks.push({ el: e, up: c.transform === 'none' && c.display !== 'inline' });
     }
