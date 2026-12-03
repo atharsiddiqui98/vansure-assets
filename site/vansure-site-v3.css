@@ -210,10 +210,22 @@ main.vlc,.vs-faq-main,.vs-qstart-pills-strip,.vs-qstart-browse{animation:vsaFade
    who ask for reduced motion. Art: img/site/vancouver-skyline-card-strip.svg. */
 html body .vs-cta-card.vs-cta-card,html body .vs-home-cta-card.vs-home-cta-card{background-image:url(../img/site/vancouver-skyline-card-strip.svg),radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%)!important;background-repeat:no-repeat!important;background-position:center bottom,0 0!important;background-size:100% 40%,auto!important}
 
-/* 10. Contact page hero: a faint animated skyline strip along the bottom with a paper plane
-   crossing it. It sits below the text and away from the form. Art:
-   img/site/contact-skyline-paper-plane.svg. */
-html body .vs-contact-hero.vs-contact-hero{background-image:url(../img/site/contact-skyline-paper-plane.svg),radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%)!important;background-repeat:no-repeat!important;background-position:center bottom,0 0!important;background-size:100% 38%,auto!important}
+/* 10. Contact page hero (Dec 2026): white, text on the left and Vee waving on the right, in the
+   same two-column shape as the homepage hero. Built with the hero's two pseudo-elements, so the
+   page code is unchanged: ::before is the backdrop (glow, slow rings, contact tiles) and ::after
+   is Vee. On tablets and phones the text comes first and Vee sits smaller underneath.
+   Art: img/contact/vee-wave-900.webp and img/contact/vee-backdrop.svg. */
+html body .vs-contact-hero.vs-contact-hero{position:relative;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,460px);align-items:center;column-gap:32px;background:linear-gradient(160deg,#fff 0%,#F6FCFB 55%,#E6F5F3 100%)!important;border-bottom:1px solid #E3ECEC;padding:40px max(24px,calc((100vw - 1140px)/2)) 0!important;min-height:0!important}
+html body .vs-contact-hero .vs-contact-hero-inner{grid-column:1;grid-row:1;text-align:left!important;margin:0!important;max-width:600px!important;padding:40px 0 64px!important}
+html body .vs-contact-hero.vs-contact-hero::before,html body .vs-contact-hero.vs-contact-hero::after{content:''!important;display:block!important;position:static!important;grid-column:2;grid-row:1;align-self:end;width:auto!important;height:440px!important;inset:auto!important;border-radius:0!important;opacity:1!important;transform:none;pointer-events:none}
+html body .vs-contact-hero.vs-contact-hero::before{background:url(../img/contact/vee-backdrop.svg) center bottom/contain no-repeat!important}
+html body .vs-contact-hero.vs-contact-hero::after{background:url(../img/contact/vee-wave-900.webp) center bottom/auto 93% no-repeat!important;filter:drop-shadow(0 22px 26px rgba(0,122,116,.22))}
+html body .vs-contact-hero h1{color:#0D1B2A!important}
+html body .vs-contact-hero p{color:#5E6A7D!important;margin-left:0!important}
+html body .vs-contact-hero .vs-contact-hero-badge{color:#007A74!important;background:rgba(0,165,157,.08)!important;border-color:rgba(0,165,157,.28)!important}
+@media (prefers-reduced-motion:no-preference){html body .vs-contact-hero.vs-contact-hero::after{animation:vsVeeBob 5s ease-in-out infinite}}
+@keyframes vsVeeBob{50%{transform:translateY(-10px)}}
+@media (max-width:900px){html body .vs-contact-hero.vs-contact-hero{grid-template-columns:minmax(0,1fr);padding:32px 20px 0!important}html body .vs-contact-hero .vs-contact-hero-inner{text-align:center!important;margin:0 auto!important;padding:16px 0 20px!important}html body .vs-contact-hero p{margin-left:auto!important}html body .vs-contact-hero.vs-contact-hero::before,html body .vs-contact-hero.vs-contact-hero::after{grid-column:1;grid-row:2;height:300px!important}}
 
 /* 11. About page, Delta card on phones: a smaller label so more of the scene shows. */
 @media (max-width:640px){html body #vab .vab-bc b{margin:12px;padding:7px 12px;font-size:12px;gap:8px}}
