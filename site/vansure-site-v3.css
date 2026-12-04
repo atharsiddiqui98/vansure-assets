@@ -208,7 +208,7 @@ main.vlc,.vs-faq-main,.vs-qstart-pills-strip,.vs-qstart-browse{animation:vsaFade
 /* 9. Closing card (homepage and product pages): a faint animated skyline strip along the bottom
    edge, behind the buttons. Windows flicker and the water shimmers; it holds still for visitors
    who ask for reduced motion. Art: img/site/vancouver-skyline-card-strip.svg. */
-html body .vs-home-cta-card.vs-home-cta-card{background-image:url(../img/site/vancouver-skyline-card-strip.svg),radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%)!important;background-repeat:no-repeat!important;background-position:center bottom,0 0!important;background-size:100% 40%,auto!important}
+html body .vs-cta-card.vs-cta-card{background-image:url(../img/site/vancouver-skyline-card-strip.svg),radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%)!important;background-repeat:no-repeat!important;background-position:center bottom,0 0!important;background-size:100% 40%,auto!important}
 
 /* 10. Contact page hero (Dec 2026): white, text on the left and Vee waving on the right, in the
    same two-column shape as the homepage hero. Built with the hero's two pseudo-elements, so the
