@@ -1,5 +1,5 @@
 <!-- Vansure: a travel policy with a plane circling it, standing free in the Travel hero, no background (Design 1). Dec 2026. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 20 576 400"><title>A travel insurance policy with a plane circling it</title><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 656 400"><title>A travel insurance policy with a plane circling it</title><style>
 .pl{offset-path:path('M73 222A255 78 0 0 0 583 222A255 78 0 0 0 73 222');offset-distance:8%;offset-rotate:auto}.pb{offset-rotate:reverse}
 @media (prefers-reduced-motion:no-preference){.pl{animation:orbit 11s linear infinite}.doc{animation:bob 6s ease-in-out infinite}.c1{animation:dr 30s ease-in-out infinite alternate}.c2{animation:dr 42s ease-in-out infinite alternate-reverse}.sp{animation:tw 3.2s ease-in-out infinite}.s2{animation-delay:1.1s}.s3{animation-delay:2s}.sh{animation:pop .7s cubic-bezier(.34,1.56,.64,1) .5s both;transform-box:fill-box;transform-origin:50% 50%}}
 @keyframes orbit{from{offset-distance:0%}to{offset-distance:100%}}
