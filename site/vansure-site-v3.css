@@ -208,7 +208,7 @@ main.vlc,.vs-faq-main,.vs-qstart-pills-strip,.vs-qstart-browse{animation:vsaFade
 /* 9. Closing card (homepage and product pages): a faint animated skyline strip along the bottom
    edge, behind the buttons. Windows flicker and the water shimmers; it holds still for visitors
    who ask for reduced motion. Art: img/site/vancouver-skyline-card-strip.svg. */
-html body .vs-cta-card.vs-cta-card,html body .vs-home-cta-card.vs-home-cta-card{background-image:url(../img/site/vancouver-skyline-card-strip.svg),radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%)!important;background-repeat:no-repeat!important;background-position:center bottom,0 0!important;background-size:100% 40%,auto!important}
+html body .vs-home-cta-card.vs-home-cta-card{background-image:url(../img/site/vancouver-skyline-card-strip.svg),radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%)!important;background-repeat:no-repeat!important;background-position:center bottom,0 0!important;background-size:100% 40%,auto!important}
 
 /* 10. Contact page hero (Dec 2026): white, text on the left and Vee waving on the right, in the
    same two-column shape as the homepage hero. Built with the hero's two pseudo-elements, so the
@@ -232,3 +232,6 @@ html body .vs-contact-hero .vs-contact-hero-badge{color:#007A74!important;backgr
 
 /* 12. White heroes: the heading is Vansure navy (#20334C), not the darker ink. */
 html body #vab .vab-light.vab-light .vp2-h1,html body .vlc-comm .hero.vcm-light.vcm-light h1{color:#20334C!important}
+
+/* 13. Product pages (Dec 2026): the hero card no longer shows the three small tiles or the "Illustration Only" pill, and the closing card has no skyline strip (section 9 now covers the homepage card only). */
+html body .vs-home-hero .vs-home-hero-meta,html body .vs-home-hero .vs-home-hero-card-top .vs-home-hero-card-pill{display:none!important}
