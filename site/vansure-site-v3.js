@@ -172,8 +172,47 @@
     });
   }
 
+  /* 6. Product pages: the hero drawing for this product, and the "Vee explains" box under the FAQ
+     heading. Vee explains what the product is in one short sentence and never advises. The drawings
+     live in img/product/ next to this file's folder; the stylesheet keeps the old picture hidden
+     until the drawing is set. */
+  var VEE = {
+    'life': 'Life insurance pays a tax-free lump sum to the people you name if you die while covered.',
+    'term-life': 'Term life insurance covers you for a set number of years, such as 10, 20 or 30.',
+    'permanent-life': 'Permanent life insurance covers you for your whole life, not a set number of years.',
+    'critical-illness': 'Critical illness insurance pays a lump sum if you are diagnosed with a covered condition.',
+    'disability': 'Disability insurance replaces part of your income if an illness or injury stops you from working.',
+    'mortgage-protection': 'Mortgage protection is coverage meant to keep your mortgage paid if you die or cannot work.',
+    'travel': 'Travel insurance covers emergency medical costs and trip problems while you\u2019re away.',
+    'visitor-to-canada': 'Visitor to Canada insurance covers emergency medical costs for people visiting Canada.',
+    'super-visa': 'Super Visa insurance is the medical coverage parents and grandparents need for a Super Visa.'
+  };
+  function productHero() {
+    var m = PRODUCT.exec(location.pathname); if (!m) return;
+    var slug = m[1], me = document.querySelector('script[src*="vansure-site-v3.js"]');
+    var base = me ? me.src.replace(/site\/vansure-site-v3\.js.*$/, '') : '';
+    var img = document.querySelector('.vs-home-hero-card-photo img');
+    if (img && base) {
+      img.removeAttribute('srcset');
+      img.alt = '';
+      img.src = base + 'img/product/hero-' + slug + '.svg';
+      img.setAttribute('data-vs-art', '');
+    } else if (img) { img.setAttribute('data-vs-art', ''); }
+    var left = document.querySelector('.vs-home-faq-left');
+    if (left && VEE[slug] && !left.querySelector('.vs-vee-explains')) {
+      var box = document.createElement('aside');
+      box.className = 'vs-vee-explains';
+      box.setAttribute('aria-label', 'Vee explains');
+      var v = document.createElement('img');
+      v.src = base + 'img/learn/teacher-vee-crop-240.webp'; v.alt = ''; v.width = 112; v.height = 112; v.loading = 'lazy';
+      var d = document.createElement('div'), e = document.createElement('div'), p = document.createElement('p');
+      e.className = 'vs-vee-eye'; e.textContent = 'Vee explains'; p.textContent = VEE[slug];
+      d.appendChild(e); d.appendChild(p); box.appendChild(v); box.appendChild(d); left.appendChild(box);
+    }
+  }
+
   function ready() {
-    if (PRODUCT.test(location.pathname)) { quoteButton(); eligibilityFaq(); }
+    if (PRODUCT.test(location.pathname)) { quoteButton(); eligibilityFaq(); productHero(); }
     contrast();
     scrollMotion();
   }
