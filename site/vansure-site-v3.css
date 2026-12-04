@@ -257,3 +257,5 @@ html body .vs-home-cta-card.vs-home-cta-card{background-image:radial-gradient(ci
 .vs-vee-explains .vs-vee-eye{font:700 12px/20px Poppins,sans-serif;letter-spacing:1.68px;text-transform:uppercase;color:#7FE3DD;margin:0 0 6px}
 .vs-vee-explains p{font:15px/1.6 Poppins,sans-serif;color:#fff;margin:0}
 @media (max-width:480px){.vs-vee-explains{grid-template-columns:84px 1fr;gap:14px}.vs-vee-explains img{width:84px;height:84px}}
+/* The "Start Your Quote" button under the how-it-works steps had no hover; it now turns Vansure navy like the hero buttons. */
+html body .vs-home-section .vs-home-btn:not(.vs-home-btn-secondary):hover{background:#20334C!important;color:#fff!important;border-color:#20334C!important;transform:translateY(-2px)}
