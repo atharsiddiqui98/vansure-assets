@@ -205,10 +205,7 @@ main.vlc,.vs-faq-main,.vs-qstart-pills-strip,.vs-qstart-browse{animation:vsaFade
 }
 @media print{.vsa{opacity:1!important;transform:none!important}}
 
-/* 9. Closing card (homepage and product pages): a faint animated skyline strip along the bottom
-   edge, behind the buttons. Windows flicker and the water shimmers; it holds still for visitors
-   who ask for reduced motion. Art: img/site/vancouver-skyline-card-strip.svg. */
-html body .vs-cta-card.vs-cta-card{background-image:url(../img/site/vancouver-skyline-card-strip.svg),radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%)!important;background-repeat:no-repeat!important;background-position:center bottom,0 0!important;background-size:100% 40%,auto!important}
+/* 9. (Removed Dec 2026: the closing cards no longer carry a skyline strip.) */
 
 /* 10. Contact page hero (Dec 2026): white, text on the left and Vee waving on the right, in the
    same two-column shape as the homepage hero. Built with the hero's two pseudo-elements, so the
@@ -235,8 +232,7 @@ html body #vab .vab-light.vab-light .vp2-h1,html body .vlc-comm .hero.vcm-light.
 
 /* 13. Product pages (Dec 2026): white hero with a navy heading; the old coverage card is gone and its
    drawing stands free on the right (the drawing itself is set per page by section 6 of the script);
-   both hero buttons hover to Vansure navy; the closing card has no skyline strip (section 9 now covers
-   the homepage card only); and the "Vee explains" box sits under the FAQ heading. */
+   both hero buttons hover to Vansure navy; and the "Vee explains" box sits under the FAQ heading. */
 html body .vs-home-hero.vs-home-hero{background:linear-gradient(160deg,#fff 0%,#F6FCFB 55%,#E6F5F3 100%)!important;border-bottom:1px solid #E3ECEC}
 html body .vs-home-hero.vs-home-hero::before,html body .vs-home-hero.vs-home-hero::after{display:none!important}
 html body .vs-home-hero.vs-home-hero h1{color:#20334C!important}
@@ -251,7 +247,6 @@ html body .vs-home-hero .vs-home-hero-card-wrap>*,html body .vs-home-hero .vs-ho
 html body .vs-home-hero .vs-home-hero-card-top,html body .vs-home-hero .vs-home-hero-card-estimate,html body .vs-home-hero .vs-home-hero-meta{display:none!important}
 html body .vs-home-hero .vs-home-hero-card-photo img{width:100%!important;height:auto!important;max-width:560px!important;aspect-ratio:656/400;display:block;margin:0 auto!important;object-fit:contain!important}
 html body .vs-home-hero .vs-home-hero-card-photo img:not([data-vs-art]){visibility:hidden}
-html body .vs-home-cta-card.vs-home-cta-card{background-image:radial-gradient(circle min(720px,80vw) at top right,rgba(0,165,157,.42) 0%,rgba(0,165,157,0) 100%)!important;background-size:auto!important;background-position:0 0!important}
 .vs-vee-explains{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:18px;margin:28px 0 0;padding:18px 22px 18px 18px;border-radius:22px;background:linear-gradient(135deg,#004a47 0%,#007A74 40%,#1a3040 100%);border:1.5px solid rgba(127,227,221,.45);box-shadow:0 0 28px rgba(0,196,187,.18);text-align:left}
 .vs-vee-explains img{width:112px;height:112px;display:block}
 .vs-vee-explains .vs-vee-eye{font:700 12px/20px Poppins,sans-serif;letter-spacing:1.68px;text-transform:uppercase;color:#7FE3DD;margin:0 0 6px}
