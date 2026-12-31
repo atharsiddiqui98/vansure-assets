@@ -25,6 +25,14 @@ html.vcs-on #vcx .vcs-i::after{content:'';position:absolute;left:-12px;right:-12
 html.vcs-on #vcx .vcs-i[aria-expanded=true]{background:#00A59D;color:#fff}
 html.vcs-on #vcx .vcx-hint{display:none;font-size:12.5px;line-height:1.5;color:#5E6A7D;padding:0 0 6px}
 html.vcs-on #vcx .vcx-field.vcs-open .vcx-hint{display:block}
+/* live notes under an input (for example the down payment as a share of the price) stay in view */
+html.vcs-on #vcx .vcx-hint[id^='vcx-d-']{display:block}
+html.vcs-on #vcx .vcx-hint[id^='vcx-d-']:empty{display:none}
+/* yes / no and other two-way choices */
+html.vcs-on #vcx .vcx-field.vcs-seg{grid-template-columns:minmax(0,1fr);row-gap:8px;padding:12px 0}
+html.vcs-on #vcx .vcx-field.vcs-seg .vcx-flabel{grid-column:1;grid-row:1;font-size:14.5px;line-height:1.35}
+html.vcs-on #vcx .vcx-field.vcs-seg .vcx-seg{grid-column:1;grid-row:2;border-radius:12px}
+html.vcs-on #vcx .vcx-seg button{min-height:36px;font-size:14.5px;border-radius:9px}
 /* lighter sliders */
 html.vcs-on #vcx input[type=range]{height:30px}
 html.vcs-on #vcx input[type=range]::-webkit-slider-runnable-track{height:5px;background:linear-gradient(90deg,#00A59D var(--p,0%),#D5DEE6 var(--p,0%))}
@@ -67,10 +75,27 @@ html.vcs-on #vcx .vcx-rows dt{color:#3E4A5C}
 html.vcs-on #vcx .vcx-rows dd{color:#20334C!important}
 html.vcs-on #vcx .vcx-rows .vcx-rt dt{color:#20334C}
 html.vcs-on #vcx .vcx-rows .vcx-rl dt,html.vcs-on #vcx .vcx-rows .vcx-rl dd{color:#5E6A7D!important}
+/* parts some calculators add to the result (coverage bars, payment split, lender limits) */
+html.vcs-on #vcx .vcx-head2{color:#fff;font-size:clamp(20px,2.2vw,24px)}
+html.vcs-on #vcx .vcx-covs{gap:12px}
+html.vcs-on #vcx .vcx-covitem{gap:7px;padding-top:12px;border-top-color:#EEF3F3}
+html.vcs-on #vcx .vcx-covitem:first-child{border-top:0;padding-top:0}
+html.vcs-on #vcx .vcx-covitem h3,html.vcs-on #vcx .vcx-split h3,html.vcs-on #vcx .vcx-ratios h3{color:#20334C}
+html.vcs-on #vcx .vcx-amt{font-size:22px}
+html.vcs-on #vcx .vcx-amt,html.vcs-on #vcx .vcx-amt span{color:#20334C!important}
+html.vcs-on #vcx .vcx-amt small,html.vcs-on #vcx .vcx-ratio-top b small{color:#5E6A7D!important}
+html.vcs-on #vcx .vcx-covitem p,html.vcs-on #vcx .vcx-pay p{color:#5E6A7D!important;font-size:12.5px}
+html.vcs-on #vcx .vcx-bar{height:8px;background:#E6EDF0}
+html.vcs-on #vcx .vcx-have{background:#9FB0BF}
+html.vcs-on #vcx .vcx-key,html.vcs-on #vcx .vcx-key span{color:#5E6A7D!important}
+html.vcs-on #vcx .vcx-sum{border-top-color:#EEF3F3;padding-top:12px;color:#3E4A5C}
+html.vcs-on #vcx .vcx-pays{border-top:0;padding-top:0;gap:12px}
+html.vcs-on #vcx .vcx-pay-top,html.vcs-on #vcx .vcx-ratio-top{color:#3E4A5C}
+html.vcs-on #vcx .vcx-sum b,html.vcs-on #vcx .vcx-pay-top b,html.vcs-on #vcx .vcx-ratio-top b{color:#20334C!important}
 /* The longer note only shows when there is no gap to cover, where it matters. */
-html.vcs-on #vcx .vcx-note{background:#F1FAF9;color:#20334C;font-size:13.5px}
-html.vcs-on #vcx .vcx-cov[hidden]~.vcx-note{display:none}
-html.vcs-on #vcx .vcx-fine{color:#5E6A7D;font-size:12px}
+html.vcs-on #vcx .vcx-note{background:#F1FAF9;color:#20334C!important;font-size:13px;line-height:1.55;padding:11px 14px;border-radius:12px}
+html.vcs-on #vcx[data-tool='life-insurance-calculator'] .vcx-cov[hidden]~.vcx-note{display:none}
+html.vcs-on #vcx .vcx-fine{color:#5E6A7D!important;font-size:12px}
 html.vcs-on #vcx .vcx-result .vcx-ctas{position:static;margin:0;padding:0;background:none;gap:4px}
 html.vcs-on #vcx .vcx-ctas .vcx-p{background:#00A59D;border-color:#00A59D;color:#fff}
 html.vcs-on body #vcx .vcx-ctas .vcx-p:hover{background:#20334C!important;border-color:#20334C!important;color:#fff!important}
@@ -87,6 +112,9 @@ html.vcs-on #vcx .vcs-tog:focus-visible{outline:3px solid #007A74;outline-offset
 html.vcs-on #vcx .vcs-body{padding:2px 0 18px}
 html.vcs-on #vcx .vcs-body[hidden]{display:none}
 html.vcs-on #vcx .vcx-how li{font-size:14.5px}
+/* a card that holds a chart stays open */
+html.vcs-on #vcx .vcx-card.vcs-keep{padding:16px 18px 18px}
+html.vcs-on #vcx .vcx-card.vcs-keep>h2{margin:0 0 10px}
 /* related calculators: one slim row */
 html.vcs-on #vcx .vcx-card.vcs-rel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 18px}
 html.vcs-on #vcx .vcx-card.vcs-rel>h2{font-size:13.5px;font-weight:600;color:#5E6A7D}
@@ -106,6 +134,9 @@ html.vcs-on #vcx .vcx-result{padding:0 22px 20px}
 html.vcs-on #vcx #vcx-head{margin:0 -22px;padding:20px 22px 18px}
 html.vcs-on #vcx .vcx-card,html.vcs-on #vcx #vfq{padding:0 22px}
 html.vcs-on #vcx .vcx-card.vcs-rel{padding:12px 22px}
+html.vcs-on #vcx .vcx-card.vcs-keep{padding:18px 22px 22px}
+html.vcs-on #vcx .vcx-field.vcs-seg{grid-template-columns:minmax(0,1fr) 240px;column-gap:16px}
+html.vcs-on #vcx .vcx-field.vcs-seg .vcx-seg{grid-column:2;grid-row:1}
 }
 @media (min-width:861px){
 html.vcs-on #vcx .vcx-main{padding:22px 0 72px}
