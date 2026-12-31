@@ -70,17 +70,17 @@ steps:[["Answer a few questions","Your age, the coverage amount and the term len
 faq:[["Will I need a medical exam?","It depends. Many term life applications include health and lifestyle questions, and some need more underwriting depending on your age, the amount and the insurer's rules."],["Is the payout taxable?","In most cases, no. The person who receives a life insurance payout after someone dies usually does not pay income tax on it. This is general information, not tax advice."]],
 vee:"Term life insurance covers you for a set number of years, such as 10, 20 or 30.",ch:"See what term life would cost you",cp:"Compare rates from Canadian insurers online, then review them with a licensed insurance advisor."}
 };
-/* What version 2 adds for each product: card icons, the two floating labels on the hero picture,
+/* What version 2 adds for each product: the one-sentence hero line (approved 30 Dec 2026), card icons, the two floating labels on the hero picture,
    whether live rates are shown online (only life, critical illness and mortgage protection), and
    whether the life-insurer partner strip is shown. */
 var X={
-"life":{ic:["tag","calendar","chat"],chips:["Rates from Canadian insurers","Licensed advisor review"],rates:true,partners:true},
-"critical-illness":{ic:["wallet","heart","doc"],chips:["Rates from Canadian insurers","Licensed advisor review"],rates:true,partners:true},
-"mortgage":{ic:["users","wallet","home"],chips:["A policy you own","Licensed advisor review"],rates:true,partners:true},
-"disability":{ic:["wallet","briefcase","doc"],chips:["Built around your work","Licensed advisor review"],rates:false,partners:true},
-"travel":{ic:["heart","plane","chat"],chips:["Emergency medical","Quote online"],rates:false,partners:false},
-"visitor":{ic:["heart","calendar","chat"],chips:["Emergency medical","Quote online"],rates:false,partners:false},
-"super-visa":{ic:["check","doc","chat"],chips:["Built around IRCC's rules","Licensed advisor review"],rates:false,partners:false}
+"life":{sub:"Compare term life rates from Canadian insurers online, then review them with a licensed insurance advisor.",ic:["tag","calendar","chat"],chips:["Rates from Canadian insurers","Licensed advisor review"],rates:true,partners:true},
+"critical-illness":{sub:"Compare rates online for coverage that pays a lump sum if you are diagnosed with a covered condition.",ic:["wallet","heart","doc"],chips:["Rates from Canadian insurers","Licensed advisor review"],rates:true,partners:true},
+"mortgage":{sub:"Compare real rates online for coverage meant to keep your mortgage paid if you die or can't work.",ic:["users","wallet","home"],chips:["A policy you own","Licensed advisor review"],rates:true,partners:true},
+"disability":{sub:"Coverage that replaces part of your income if an illness or injury stops you from working.",ic:["wallet","briefcase","doc"],chips:["Built around your work","Licensed advisor review"],rates:false,partners:true},
+"travel":{sub:"Emergency medical and trip protection for travel outside Canada.",ic:["heart","plane","chat"],chips:["Emergency medical","Quote online"],rates:false,partners:false},
+"visitor":{sub:"Get a quote online for emergency medical coverage for parents, relatives, friends or new arrivals.",ic:["heart","calendar","chat"],chips:["Emergency medical","Quote online"],rates:false,partners:false},
+"super-visa":{sub:"Get a quote online for the medical coverage a Super Visa application needs.",ic:["check","doc","chat"],chips:["Built around IRCC's rules","Licensed advisor review"],rates:false,partners:false}
 };
 var P={
 check:'<path d="M20 6L9 17l-5-5"/>',
@@ -107,7 +107,7 @@ try{var qs=new URLSearchParams(location.search),keep=["lp="+d.q];qs.forEach(func
 function btn(c,loc){return '<a class="lp2-btn'+(c||"")+'" href="'+url+'" data-lp-cta="'+loc+'">'+d.cta+ic("arrow",20)+"</a>"}
 var faq=d.faq.concat([["Do I have to buy anything?","No. The quote is free and there is no obligation."],["What happens to my information?",'It is used to prepare your quote and to contact you about it. See our <a href="/privacy">Privacy Policy</a> for the details.']]);
 var h='<header class="lp2-top"><div class="lp2-w"><img class="lp2-logo" src="'+W+'698989c791bc7a5909838b7e_vansure%20(1000%20x%20300%20px)%20(2).svg" alt="Vansure Insurance" width="124" height="37"><div class="lp2-topr"><span class="lp2-lic">'+LIC+'</span><a class="lp2-tel" href="tel:+17788927800">'+ic("phone",18)+"(778) 892-7800</a></div></div></header>";
-h+='<section class="lp2-hero"><div class="lp2-w"><div class="lp2-in"><span class="lp2-badge"><i></i>'+d.badge+"</span><h1>"+d.h1+'</h1><p class="lp2-sub">'+d.sub+'</p><div class="lp2-act">'+btn("","hero")+"<small><b>Free quote. No obligation.</b>"+(x.rates?"About two minutes.":"A licensed insurance advisor is on hand.")+'</small></div><ul class="lp2-pts">'+d.pts.map(function(p){return "<li>"+ic("check",20)+p+"</li>"}).join("")+"</ul></div>";
+h+='<section class="lp2-hero"><div class="lp2-w"><div class="lp2-in"><span class="lp2-badge"><i></i>'+d.badge+"</span><h1>"+d.h1+'</h1><p class="lp2-sub">'+(x.sub||d.sub)+'</p><div class="lp2-act">'+btn("","hero")+"<small><b>Free quote. No obligation.</b>"+(x.rates?"About two minutes.":"A licensed insurance advisor is on hand.")+'</small></div><ul class="lp2-pts">'+d.pts.map(function(p){return "<li>"+ic("check",20)+p+"</li>"}).join("")+"</ul></div>";
 h+='<div class="lp2-stage"><img class="lp2-art" src="'+A+"img/product/hero-"+d.art+'.svg" alt="" width="656" height="400"><span class="lp2-chip lp2-c1">'+ic("check",26)+x.chips[0]+'</span><span class="lp2-chip lp2-c2">'+ic("chat",26)+x.chips[1]+"</span></div></div></section>";
 if(x.partners){h+='<section class="lp2-trust" aria-label="Insurance partners"><div class="lp2-w"><p>Backed by trusted Canadian insurance partners</p><div class="lp2-logos"><img src="'+W+'6a41c80f9403cdbcaeaac97f_ivari-ivari_is_bringing_even_more_value_to_life_insurance_by_pai.jpg" alt="ivari" width="104" height="34" loading="lazy"><img src="'+W+'6958d17862c6f2ee9d39e107_Equitable_Life_logo.png" alt="Equitable Life" width="104" height="34" loading="lazy"><img src="'+W+'6958d1780c6553cc6947604c_beneva.png" alt="Beneva" width="104" height="34" loading="lazy"><img src="'+W+'6958d1789bb5bf97627ce94e_desjardins.svg" alt="Desjardins" width="104" height="34" loading="lazy"></div></div></section>'}
 h+='<section class="lp2-sec"><div class="lp2-w"><div class="lp2-rv"><span class="lp2-eye">'+d.eye+'</span><h2 class="lp2-h2">'+d.h2+'</h2><p class="lp2-lead">'+d.lead+'</p></div><div class="lp2-grid">'+d.cards.map(function(c,i){return '<div class="lp2-card lp2-rv" style="--i:'+i+'"><div class="lp2-ico">'+ic(x.ic[i],26)+"</div><h3>"+c[0]+"</h3><p>"+c[1]+"</p></div>"}).join("")+"</div></div></section>";
