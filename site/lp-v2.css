@@ -21,6 +21,8 @@ html.lp2-on:not(.lp2-ready) #vs-lp{visibility:hidden}
 .lp2-tel svg{color:var(--teal-ink)}
 .lp2-tel:hover{color:var(--teal-ink)}
 
+/* a landing page has no menu: never show the site's phone menu button here */
+.lp2 .vs-hamburger{display:none!important}
 /* buttons */
 .lp2-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 34px;border-radius:999px;background:var(--teal);color:#fff;font-size:17px;font-weight:600;line-height:1.2;text-decoration:none;box-shadow:0 14px 30px -8px rgba(0,165,157,.55);transition:transform .22s,background-color .22s,box-shadow .22s}
 .lp2-btn svg{transition:transform .22s}
