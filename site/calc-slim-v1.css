@@ -1,0 +1,141 @@
+/* Vansure calculators: slimmer layout (v1).
+   A layer over the calculator embed (#vcx). It only applies while <html> has the class vcs-on,
+   which the page head sets and removes again if calc-slim-v1.js does not load, so the
+   original layout comes back by itself. No calculation, wording or tracking is changed here. */
+
+/* Hold the calculator back for the moment it takes the script to tidy the inputs. */
+html.vcs-on:not(.vcs-ready) #vcx .vcx-calc{visibility:hidden}
+
+/* ---------- Hero: white, short, no button ---------- */
+html.vcs-on body #vcx .vcx-hero{background:linear-gradient(160deg,#fff 0%,#F6FCFB 55%,#E6F5F3 100%)!important;color:#20334C;padding:18px 0 18px;border-bottom:1px solid #E3ECEC}
+html.vcs-on #vcx .vcx-hero::before{display:none}
+html.vcs-on #vcx .vcx-hg{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'crumb crumb' 'eye stage' 'h1 stage' 'lead lead';column-gap:14px;row-gap:0;align-items:center}
+html.vcs-on #vcx .vcx-crumb ol{color:#6F7A8C;font-size:12.5px}
+html.vcs-on #vcx .vcx-crumb a{color:#5E6A7D}
+html.vcs-on #vcx .vcx-crumb li+li::before{color:#9AA5B4}
+html.vcs-on #vcx .vcx-eyebrow{margin-top:12px;color:#007A74}
+html.vcs-on #vcx .vcx-eyebrow::before{background:#00A59D}
+html.vcs-on #vcx .vcx-hero h1{margin-top:6px;color:#20334C;font-size:clamp(24px,3vw,38px);line-height:1.15;max-width:760px}
+html.vcs-on #vcx .vcx-lead{margin-top:8px;color:#5E6A7D;font-size:15px;line-height:1.55;max-width:620px}
+html.vcs-on #vcx .vcx-ticks,html.vcs-on #vcx .vcx-start{display:none}
+html.vcs-on #vcx .vcx-stage{width:64px;margin:0;align-self:center}
+html.vcs-on #vcx .vcx-hero a:focus-visible{outline-color:#007A74}
+
+/* ---------- Inputs: one card ---------- */
+html.vcs-on #vcx .vcx-main{padding:16px 0 56px}
+html.vcs-on #vcx .vcx-calc{gap:16px}
+html.vcs-on #vcx .vcx-groups{gap:0;background:#fff;border:1px solid #E3ECEC;border-radius:20px;padding:14px 16px 6px}
+html.vcs-on #vcx .vcx-eg{order:0;font-size:12.5px;color:#6F7A8C;margin:0 0 4px}
+html.vcs-on #vcx .vcx-group{background:none;border:0;box-shadow:none;border-radius:0;padding:0;gap:0}
+html.vcs-on #vcx .vcx-group h2{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+html.vcs-on #vcx .vcx-field{grid-template-columns:minmax(0,auto) 26px minmax(0,1fr) 124px;column-gap:0;row-gap:2px;align-items:center;padding:10px 0 4px;border-top:1px solid #EEF3F3}
+html.vcs-on #vcx .vcx-group:first-of-type .vcx-field:first-of-type{border-top:0}
+html.vcs-on #vcx .vcx-field label{grid-column:1;grid-row:1;font-size:14.5px;line-height:1.35}
+html.vcs-on #vcx .vcx-field .vcx-num{grid-column:4;grid-row:1;height:42px;font-size:16px;text-align:right;padding:0 12px;border-radius:12px}
+html.vcs-on #vcx .vcx-field input[type=range],html.vcs-on #vcx .vcx-field .vcx-hint,html.vcs-on #vcx .vcx-field .vcx-msg{grid-column:1/-1}
+html.vcs-on #vcx .vcs-i{grid-column:2;grid-row:1;justify-self:end;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin:0;padding:0;border-radius:50%;border:1.5px solid #00A59D;background:#fff;color:#007A74;font-size:11px;line-height:1;font-weight:700;cursor:pointer;position:relative}
+html.vcs-on #vcx .vcs-i::after{content:'';position:absolute;left:-12px;right:-12px;top:-12px;bottom:-12px}
+html.vcs-on #vcx .vcs-i[aria-expanded=true]{background:#00A59D;color:#fff}
+html.vcs-on #vcx .vcx-hint{display:none;font-size:12.5px;line-height:1.5;color:#5E6A7D;padding:0 0 6px}
+html.vcs-on #vcx .vcx-field.vcs-open .vcx-hint{display:block}
+/* lighter sliders */
+html.vcs-on #vcx input[type=range]{height:30px}
+html.vcs-on #vcx input[type=range]::-webkit-slider-runnable-track{height:5px;background:linear-gradient(90deg,#00A59D var(--p,0%),#D5DEE6 var(--p,0%))}
+html.vcs-on #vcx input[type=range]::-webkit-slider-thumb{width:22px;height:22px;margin-top:-8.5px;border-width:2.5px;box-shadow:0 1px 5px rgba(32,51,76,.22)}
+html.vcs-on #vcx input[type=range]::-moz-range-track{height:5px;background:#D5DEE6}
+html.vcs-on #vcx input[type=range]::-moz-range-progress{height:5px}
+html.vcs-on #vcx input[type=range]::-moz-range-thumb{width:18px;height:18px;border-width:2.5px;box-shadow:0 1px 5px rgba(32,51,76,.22)}
+
+/* More details */
+html.vcs-on #vcx .vcs-more{border-top:1px solid #EEF3F3;padding:4px 0 8px}
+html.vcs-on #vcx .vcs-more-btn{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:0;padding:0;border:0;background:none;color:#007A74;font-size:14.5px;line-height:1.3;font-weight:600;text-align:left;cursor:pointer}
+html.vcs-on #vcx .vcs-more-btn::after{content:'';width:8px;height:8px;margin:-4px 4px 0 auto;border-right:2px solid #00A59D;border-bottom:2px solid #00A59D;transform:rotate(45deg);transition:transform .2s}
+html.vcs-on #vcx .vcs-more-btn[aria-expanded=true]::after{transform:rotate(225deg);margin-top:4px}
+html.vcs-on #vcx .vcs-more-sum{font-size:12.5px;line-height:1.55;color:#5E6A7D;padding:0 0 6px}
+html.vcs-on #vcx .vcs-more-sum[hidden],html.vcs-on #vcx .vcs-panel[hidden]{display:none}
+html.vcs-on #vcx .vcs-panel .vcx-field:first-child{border-top:0}
+
+/* ---------- Estimate strip on phones (keeps its place under the site header) ---------- */
+html.vcs-on #vcx .vcx-sticky{margin:0 0 10px;border-radius:14px;background:#20334C;padding:6px 6px 6px 14px}
+html.vcs-on #vcx .vcx-sticky button{min-height:40px;font-size:13.5px;padding:0 14px}
+
+/* ---------- Result: white card, estimate in a teal band ---------- */
+html.vcs-on #vcx .vcx-result{background:#fff;color:#20334C;border:1px solid #E3ECEC;border-radius:20px;box-shadow:0 14px 36px rgba(32,51,76,.08);padding:0 18px 18px;gap:14px;overflow:hidden}
+html.vcs-on #vcx #vcx-head{margin:0 -18px;padding:18px 18px 16px;background:linear-gradient(135deg,#00827B 0%,#007069 100%)}
+html.vcs-on #vcx .vcx-tag{color:#D9F4F2}
+html.vcs-on #vcx .vcx-big{color:#fff;font-size:clamp(36px,4.6vw,48px)}
+html.vcs-on #vcx .vcx-sub{color:#fff;font-size:14px;font-weight:500}
+html.vcs-on #vcx .vcx-result a:focus-visible,html.vcs-on #vcx .vcx-result button:focus-visible{outline-color:#007A74}
+html.vcs-on #vcx .vcx-cov{background:#F1FAF9}
+html.vcs-on #vcx .vcx-cov p{color:#20334C}
+html.vcs-on #vcx .vcx-lvlabel{color:#20334C}
+html.vcs-on #vcx .vcx-lv{min-height:46px;color:#20334C;background:#F6FCFB;border-color:#DDEBEA}
+html.vcs-on #vcx .vcx-lv span{color:#5E6A7D}
+html.vcs-on #vcx .vcx-lv[aria-pressed=true]{background:#20334C;color:#fff;border-color:#20334C}
+html.vcs-on #vcx .vcx-lv[aria-pressed=true] span{color:#BFE9E6}
+html.vcs-on #vcx .vcx-lvdesc{display:none}
+html.vcs-on #vcx .vcx-rows{border-top:0}
+html.vcs-on #vcx .vcx-rows>div{padding:9px 0;border-bottom:1px solid #EEF3F3}
+html.vcs-on #vcx .vcx-rows dt{color:#3E4A5C}
+html.vcs-on #vcx .vcx-rows dd{color:#20334C!important}
+html.vcs-on #vcx .vcx-rows .vcx-rt dt{color:#20334C}
+html.vcs-on #vcx .vcx-rows .vcx-rl dt,html.vcs-on #vcx .vcx-rows .vcx-rl dd{color:#5E6A7D!important}
+/* The longer note only shows when there is no gap to cover, where it matters. */
+html.vcs-on #vcx .vcx-note{background:#F1FAF9;color:#20334C;font-size:13.5px}
+html.vcs-on #vcx .vcx-cov[hidden]~.vcx-note{display:none}
+html.vcs-on #vcx .vcx-fine{color:#5E6A7D;font-size:12px}
+html.vcs-on #vcx .vcx-result .vcx-ctas{position:static;margin:0;padding:0;background:none;gap:4px}
+html.vcs-on #vcx .vcx-ctas .vcx-p{background:#00A59D;border-color:#00A59D;color:#fff}
+html.vcs-on body #vcx .vcx-ctas .vcx-p:hover{background:#20334C!important;border-color:#20334C!important;color:#fff!important}
+html.vcs-on #vcx .vcx-ctas .vcx-s{border-color:transparent;color:#007A74;min-height:40px;padding:6px 12px;text-decoration:underline;text-underline-offset:3px}
+html.vcs-on #vcx .vcx-ctas .vcx-s:hover{background:none;color:#20334C}
+
+/* ---------- Below the calculator: closed rows ---------- */
+html.vcs-on #vcx .vcx-card,html.vcs-on #vcx #vfq{margin:12px 0 0;max-width:none;background:#fff;border:1px solid #E3ECEC;border-radius:16px;padding:0 18px;box-shadow:none}
+html.vcs-on #vcx .vcx-card>h2,html.vcs-on #vcx #vfq>h2{margin:0;font-size:15.5px;line-height:1.3;font-weight:600;color:#20334C}
+html.vcs-on #vcx .vcs-tog{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+html.vcs-on #vcx .vcs-tog::after{content:'';flex:none;width:8px;height:8px;margin:-4px 4px 0 0;border-right:2px solid #00A59D;border-bottom:2px solid #00A59D;transform:rotate(45deg);transition:transform .2s}
+html.vcs-on #vcx .vcs-tog[aria-expanded=true]::after{transform:rotate(225deg);margin-top:4px}
+html.vcs-on #vcx .vcs-tog:focus-visible{outline:3px solid #007A74;outline-offset:2px;border-radius:8px}
+html.vcs-on #vcx .vcs-body{padding:2px 0 18px}
+html.vcs-on #vcx .vcs-body[hidden]{display:none}
+html.vcs-on #vcx .vcx-how li{font-size:14.5px}
+/* related calculators: one slim row */
+html.vcs-on #vcx .vcx-card.vcs-rel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 18px}
+html.vcs-on #vcx .vcx-card.vcs-rel>h2{font-size:13.5px;font-weight:600;color:#5E6A7D}
+html.vcs-on #vcx .vcs-rel .vcx-rel{display:flex;flex-wrap:wrap;gap:8px}
+html.vcs-on #vcx .vcs-rel .vcx-rel a{flex-direction:row;padding:7px 14px;border-radius:99px;border:1.5px solid #DDEBEA;background:#F6FCFB}
+html.vcs-on #vcx .vcs-rel .vcx-rel a:hover{transform:none;border-color:#007A74}
+html.vcs-on #vcx .vcs-rel .vcx-rel b{font-size:13.5px;font-weight:600;color:#20334C}
+html.vcs-on #vcx .vcs-rel .vcx-rel span,html.vcs-on #vcx .vcs-rel .vcx-rel em{display:none}
+html.vcs-on #vcx .vcx-disc{margin-top:16px;font-size:12px;line-height:1.6}
+html.vcs-on #vcx .vcx-end{display:none}
+
+@media (min-width:600px){
+html.vcs-on #vcx .vcx-hero{padding:22px 0 20px}
+html.vcs-on #vcx .vcx-hg{grid-template-areas:'crumb stage' 'eye stage' 'h1 stage' 'lead stage';column-gap:32px}
+html.vcs-on #vcx .vcx-stage{width:96px}
+html.vcs-on #vcx .vcx-groups{padding:16px 24px 8px}
+html.vcs-on #vcx .vcx-field{grid-template-columns:minmax(0,auto) 28px minmax(0,1fr) 148px}
+html.vcs-on #vcx .vcx-field label{font-size:15px}
+html.vcs-on #vcx .vcx-result{padding:0 22px 20px}
+html.vcs-on #vcx #vcx-head{margin:0 -22px;padding:20px 22px 18px}
+html.vcs-on #vcx .vcx-card,html.vcs-on #vcx #vfq{padding:0 22px}
+html.vcs-on #vcx .vcx-card.vcs-rel{padding:12px 22px}
+}
+@media (min-width:861px){
+html.vcs-on #vcx .vcx-hg{grid-template-columns:minmax(0,1fr) auto;column-gap:48px}
+html.vcs-on #vcx .vcx-stage{width:112px}
+html.vcs-on #vcx .vcx-lead{font-size:15.5px;line-height:1.55}
+html.vcs-on #vcx .vcx-main{padding:22px 0 72px}
+html.vcs-on #vcx .vcx-calc{gap:28px}
+html.vcs-on #vcx .vcx-result{top:96px;max-height:calc(100vh - 112px);overflow-y:auto}
+}
+@media (prefers-reduced-motion:reduce){
+html.vcs-on #vcx .vcs-more-btn::after,html.vcs-on #vcx .vcs-tog::after{transition:none}
+}
+@media print{
+html.vcs-on #vcx .vcs-i,html.vcs-on #vcx .vcs-more-btn{display:none}
+html.vcs-on #vcx .vcs-panel[hidden],html.vcs-on #vcx .vcs-body[hidden]{display:block}
+html.vcs-on #vcx .vcx-hint{display:block}
+}
