@@ -56,6 +56,11 @@ function money(n){return '$'+Math.round(n).toLocaleString('en-CA')}
 var uid=0;
 
 try{
+/* 1. The inputs sit in one card. The phone estimate strip stays outside it, above. */
+var card=el('div','vcs-card'),kids=[].slice.call(box.children);
+kids.forEach(function(k){if(!(k.classList&&k.classList.contains('vcx-sticky')))card.appendChild(k)});
+box.appendChild(card);
+
 /* 2. Explanations behind (i) buttons */
 var fields=[].slice.call(box.querySelectorAll('.vcx-field'));
 fields.forEach(function(f){
@@ -78,7 +83,7 @@ var wrap=el('div','vcs-more'),btn=el('button','vcs-more-btn','More details ('+ex
 btn.type='button';panel.id='vcs-panel';panel.hidden=true;sum.id='vcs-sum';
 btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','vcs-panel');btn.setAttribute('aria-describedby','vcs-sum');
 extra.forEach(function(f){panel.appendChild(f)});
-wrap.appendChild(btn);wrap.appendChild(sum);wrap.appendChild(panel);box.appendChild(wrap);
+wrap.appendChild(btn);wrap.appendChild(sum);wrap.appendChild(panel);card.appendChild(wrap);
 var writeSum=function(){
 if(!cfg.sum){sum.hidden=true;return}
 var parts=[];cfg.sum.forEach(function(s){var n=s.get(val);if(n>0)parts.push(s.name+' '+money(n)+(s.per||''))});

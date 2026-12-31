@@ -11,7 +11,8 @@ html.vcs-on:not(.vcs-ready) #vcx .vcx-calc{visibility:hidden}
 /* ---------- Inputs: one card ---------- */
 html.vcs-on #vcx .vcx-main{padding:16px 0 56px}
 html.vcs-on #vcx .vcx-calc{gap:16px}
-html.vcs-on #vcx .vcx-groups{gap:0;background:#fff;border:1px solid #E3ECEC;border-radius:20px;padding:14px 16px 6px}
+html.vcs-on #vcx .vcx-groups{gap:10px}
+html.vcs-on #vcx .vcs-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #E3ECEC;border-radius:20px;padding:14px 16px 6px}
 html.vcs-on #vcx .vcx-eg{order:0;font-size:12.5px;color:#6F7A8C;margin:0 0 4px}
 html.vcs-on #vcx .vcx-group{background:none;border:0;box-shadow:none;border-radius:0;padding:0;gap:0}
 html.vcs-on #vcx .vcx-group h2{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -51,7 +52,7 @@ html.vcs-on #vcx .vcs-more-sum[hidden],html.vcs-on #vcx .vcs-panel[hidden]{displ
 html.vcs-on #vcx .vcs-panel .vcx-field:first-child{border-top:0}
 
 /* ---------- Estimate strip on phones (keeps its place under the site header) ---------- */
-html.vcs-on #vcx .vcx-sticky{margin:0 0 10px;border-radius:14px;background:#20334C;padding:6px 6px 6px 14px}
+html.vcs-on #vcx .vcx-sticky{margin:0;border-radius:14px;background:#20334C;padding:6px 6px 6px 14px}
 html.vcs-on #vcx .vcx-sticky button{min-height:40px;font-size:13.5px;padding:0 14px}
 
 /* ---------- Result: white card, estimate in a teal band ---------- */
@@ -127,7 +128,7 @@ html.vcs-on #vcx .vcx-disc{margin-top:16px;font-size:12px;line-height:1.6}
 html.vcs-on #vcx .vcx-end{display:none}
 
 @media (min-width:600px){
-html.vcs-on #vcx .vcx-groups{padding:16px 24px 8px}
+html.vcs-on #vcx .vcs-card{padding:16px 24px 8px}
 html.vcs-on #vcx .vcx-field{grid-template-columns:minmax(0,auto) 28px minmax(0,1fr) 148px}
 html.vcs-on #vcx .vcx-field label{font-size:15px}
 html.vcs-on #vcx .vcx-result{padding:0 22px 20px}
