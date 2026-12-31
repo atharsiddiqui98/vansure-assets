@@ -4,8 +4,8 @@
 html.lp2-on:not(.lp2-ready) #vs-lp{visibility:hidden}
 .lp2,.lp2 *{box-sizing:border-box;font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif}
 .lp2{--navy:#20334C;--teal:#00A59D;--teal-ink:#007A74;--muted:#5E6A7D;--line:#E3ECEC;--tint:#E6F5F3;color:var(--navy);background:#fff;overflow-x:hidden}
-:where(.lp2) :where(h1,h2,h3,p,ul,ol){margin:0;padding:0}
-:where(.lp2) :where(ul,ol){list-style:none}
+.lp2 :where(h1,h2,h3,p,ul,ol){margin:0;padding:0}
+.lp2 :where(ul,ol){list-style:none}
 :where(.lp2) img{max-width:100%}
 .lp2-w{max-width:1160px;margin:0 auto;padding:0 22px}
 .lp2 a:focus-visible,.lp2 summary:focus-visible{outline:3px solid var(--teal-ink);outline-offset:3px;border-radius:8px}
