@@ -9,12 +9,11 @@ function done(){html.classList.add('vcs-on','vcs-ready');window.vcsReady=true}
 if(!root||!box||root.getAttribute('data-vcs')){done();return}
 root.setAttribute('data-vcs','1');
 
-/* Per calculator: the inputs that stay in view, the one-sentence intro, and how the
+/* Per calculator: the inputs that stay in view, and how the
    tucked-away inputs are named in the "Also counted" line. */
 var TOOLS={
 'life-insurance-calculator':{
 keep:['income','years','mortgage','debts','existing'],
-lead:'Enter a few figures and your estimate updates as you go.',
 sum:[
 {name:'education',get:function(v){return v('kids')*v('edu')}},
 {name:'final expenses',get:function(v){return v('final')}},
@@ -31,10 +30,6 @@ function money(n){return '$'+Math.round(n).toLocaleString('en-CA')}
 var uid=0;
 
 try{
-/* 1. One-sentence intro */
-var lead=root.querySelector('.vcx-lead');
-if(cfg&&cfg.lead&&lead)lead.textContent=cfg.lead;
-
 /* 2. Explanations behind (i) buttons */
 var fields=[].slice.call(box.querySelectorAll('.vcx-field'));
 fields.forEach(function(f){

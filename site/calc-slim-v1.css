@@ -6,20 +6,7 @@
 /* Hold the calculator back for the moment it takes the script to tidy the inputs. */
 html.vcs-on:not(.vcs-ready) #vcx .vcx-calc{visibility:hidden}
 
-/* ---------- Hero: white, short, no button ---------- */
-html.vcs-on body #vcx .vcx-hero{background:linear-gradient(160deg,#fff 0%,#F6FCFB 55%,#E6F5F3 100%)!important;color:#20334C;padding:18px 0 18px;border-bottom:1px solid #E3ECEC}
-html.vcs-on #vcx .vcx-hero::before{display:none}
-html.vcs-on #vcx .vcx-hg{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'crumb crumb' 'eye stage' 'h1 stage' 'lead lead';column-gap:14px;row-gap:0;align-items:center}
-html.vcs-on #vcx .vcx-crumb ol{color:#6F7A8C;font-size:12.5px}
-html.vcs-on #vcx .vcx-crumb a{color:#5E6A7D}
-html.vcs-on #vcx .vcx-crumb li+li::before{color:#9AA5B4}
-html.vcs-on #vcx .vcx-eyebrow{margin-top:12px;color:#007A74}
-html.vcs-on #vcx .vcx-eyebrow::before{background:#00A59D}
-html.vcs-on #vcx .vcx-hero h1{margin-top:6px;color:#20334C;font-size:clamp(24px,3vw,38px);line-height:1.15;max-width:760px}
-html.vcs-on #vcx .vcx-lead{margin-top:8px;color:#5E6A7D;font-size:15px;line-height:1.55;max-width:620px}
-html.vcs-on #vcx .vcx-ticks,html.vcs-on #vcx .vcx-start{display:none}
-html.vcs-on #vcx .vcx-stage{width:64px;margin:0;align-self:center}
-html.vcs-on #vcx .vcx-hero a:focus-visible{outline-color:#007A74}
+/* The hero is left exactly as the calculator embed draws it. */
 
 /* ---------- Inputs: one card ---------- */
 html.vcs-on #vcx .vcx-main{padding:16px 0 56px}
@@ -112,9 +99,6 @@ html.vcs-on #vcx .vcx-disc{margin-top:16px;font-size:12px;line-height:1.6}
 html.vcs-on #vcx .vcx-end{display:none}
 
 @media (min-width:600px){
-html.vcs-on #vcx .vcx-hero{padding:22px 0 20px}
-html.vcs-on #vcx .vcx-hg{grid-template-areas:'crumb stage' 'eye stage' 'h1 stage' 'lead stage';column-gap:32px}
-html.vcs-on #vcx .vcx-stage{width:96px}
 html.vcs-on #vcx .vcx-groups{padding:16px 24px 8px}
 html.vcs-on #vcx .vcx-field{grid-template-columns:minmax(0,auto) 28px minmax(0,1fr) 148px}
 html.vcs-on #vcx .vcx-field label{font-size:15px}
@@ -124,9 +108,6 @@ html.vcs-on #vcx .vcx-card,html.vcs-on #vcx #vfq{padding:0 22px}
 html.vcs-on #vcx .vcx-card.vcs-rel{padding:12px 22px}
 }
 @media (min-width:861px){
-html.vcs-on #vcx .vcx-hg{grid-template-columns:minmax(0,1fr) auto;column-gap:48px}
-html.vcs-on #vcx .vcx-stage{width:112px}
-html.vcs-on #vcx .vcx-lead{font-size:15.5px;line-height:1.55}
 html.vcs-on #vcx .vcx-main{padding:22px 0 72px}
 html.vcs-on #vcx .vcx-calc{gap:28px}
 html.vcs-on #vcx .vcx-result{top:96px;max-height:calc(100vh - 112px);overflow-y:auto}
